@@ -1,0 +1,13 @@
+# CLARA — design and AI log
+
+**Core idea:** a reproducible aggregate research engine, not a patient portal. Raw data → validated local stream → keyed pseudonyms + standardized clinical events → DuckDB → structured cohort API → disclosure guard + verifiable receipt. The actual query is not hardcoded to the official answer.
+
+**Integrity:** row ledger records every discarded row. A consistent checksum of source files and versioned clinical mappings enables repeatable receipts. A second query against raw inputs independently verifies the official cleaned result.
+
+**Safety:** stable keyed HMAC tokens, minimized schema, no raw staging persisted in DuckDB, no arbitrary SQL, no patient selectors, suppression below 10, scrubbed validation errors. The operator audit ledger is private. Repeated-query inference remains possible; implement authentication/auditing/privacy budgets/complementary suppression for production.
+
+**Limits:** only the supplied synthetic dataset and similarly structured synthetic data; unseen clinical codes/units are explicitly quarantined. Date shift optional not done (requires checking birthday-boundary invariance). No treatment decisions, no data exports, no public server, no real clinical/production use. The numeric unit catalog and brand mappings are dataset-derived and manually proposed, not independently clinically validated. eGFR unindexed rows cannot be safely converted without evidence.
+
+**AI log (initial development):** AI assisted with reviewing the problem statements, choosing architecture, generating code, writing test fixtures and comparing the cohort query with a separately written raw-data reference. AI initially proposed a generic unit-conversion scheme; real data showed indexed vs unindexed eGFR, so automatic equivalence was rejected. The initially proposed delete-on-invalid-date approach was refined: reversed optional medication stop dates are cleared and audited, preserving valid START dates. The initial names were rejected in favor of the user-selected CLARA (Clinical Layer for Anonymized Research Access). Human/team review of code and catalog is still required; record any further rejected suggestions and changes here before submission.
+
+**Validation update.** AI assisted with the responsive chart and audit checks. The original build declared output minimization as a constant. The updated pipeline runs explicit checks on stored pseudonyms, canonical units and audit coverage before publishing. These checks cannot certify anonymity. The activity chart uses event counts with a separate distinct-patient threshold. Browser checks covered the overview, custom query form and privacy tests at 390 and 1400 pixels.
