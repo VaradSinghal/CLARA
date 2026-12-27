@@ -1,0 +1,1030 @@
+{
+  "activity": {
+    "observations": {
+      "1982": 11844,
+      "1983": 11339,
+      "1984": 12182,
+      "1985": 13822,
+      "1986": 13918,
+      "1987": 14317,
+      "1988": 16285,
+      "1989": 17039,
+      "1990": 17987,
+      "1991": 20617,
+      "1992": 20826,
+      "1993": 21813,
+      "1994": 21586,
+      "1995": 20288,
+      "1996": 20937,
+      "1997": 22497,
+      "1998": 22546,
+      "1999": 21308,
+      "2000": 20486,
+      "2001": 19403,
+      "2002": 18567,
+      "2003": 18167,
+      "2004": 18732,
+      "2005": 19551,
+      "2006": 19308,
+      "2007": 18588,
+      "2008": 19098,
+      "2009": 18739,
+      "2010": 20523,
+      "2011": 49132,
+      "2012": 78960,
+      "2013": 78787,
+      "2014": 76366,
+      "2015": 77335,
+      "2016": 76354,
+      "2017": 77327,
+      "2018": 75967,
+      "2019": 73661,
+      "2020": 71532,
+      "2021": 38899
+    },
+    "medications": {
+      "1982": 4544,
+      "1983": 4536,
+      "1984": 4686,
+      "1985": 4951,
+      "1986": 5078,
+      "1987": 5188,
+      "1988": 5252,
+      "1989": 5372,
+      "1990": 5890,
+      "1991": 6547,
+      "1992": 6744,
+      "1993": 6862,
+      "1994": 7097,
+      "1995": 6626,
+      "1996": 6881,
+      "1997": 7188,
+      "1998": 7098,
+      "1999": 7079,
+      "2000": 7213,
+      "2001": 7090,
+      "2002": 7062,
+      "2003": 7024,
+      "2004": 7336,
+      "2005": 7161,
+      "2006": 7153,
+      "2007": 7179,
+      "2008": 7244,
+      "2009": 6946,
+      "2010": 7164,
+      "2011": 7768,
+      "2012": 8800,
+      "2013": 8773,
+      "2014": 8792,
+      "2015": 8897,
+      "2016": 8949,
+      "2017": 9149,
+      "2018": 9188,
+      "2019": 9053,
+      "2020": 9131,
+      "2021": 4909
+    },
+    "conditions": {
+      "1982": 366,
+      "1983": 366,
+      "1984": 364,
+      "1985": 388,
+      "1986": 365,
+      "1987": 435,
+      "1988": 395,
+      "1989": 429,
+      "1990": 739,
+      "1991": 472,
+      "1992": 453,
+      "1993": 496,
+      "1994": 484,
+      "1995": 471,
+      "1996": 493,
+      "1997": 453,
+      "1998": 491,
+      "1999": 468,
+      "2000": 457,
+      "2001": 451,
+      "2002": 437,
+      "2003": 470,
+      "2004": 419,
+      "2005": 426,
+      "2006": 433,
+      "2007": 448,
+      "2008": 433,
+      "2009": 409,
+      "2010": 441,
+      "2011": 818,
+      "2012": 1150,
+      "2013": 1180,
+      "2014": 1130,
+      "2015": 1124,
+      "2016": 1149,
+      "2017": 1038,
+      "2018": 1052,
+      "2019": 1013,
+      "2020": 1016,
+      "2021": 533
+    }
+  },
+  "quality": {
+    "product": "CLARA",
+    "pipeline_version": "0.2.0",
+    "catalog_version": "coherent-v1",
+    "catalog_sha256": "9603c36ece0aad8042e4379495501ddb5d7cb69c68d4c999a08da519ff08d874",
+    "dataset_sha256": "197366de47ceeaf73ddc07d19ed003663f12a6b543c59ed857779198e8499e62",
+    "source_sha256": {
+      "patients.csv": "74d1c883ff5642b615709c3c5baae3772904840cd98f17317026ca424e8bfac3",
+      "conditions.csv": "f2bf7d3ac48c8ef13ba24d3ab27eb6a2936e1ef117d458b6ac75af5dc2122203",
+      "medications.csv": "24b77210359a7a68fdb040913c701d3500d7fce6902770d707160409345764c1",
+      "observations.csv": "ef55fdfdb58fa4c7320bc335daba41ebde87c5891d544fac6c8d85642f5ab8d7"
+    },
+    "generated_at": "2026-12-27T14:19:17.387331+00:00",
+    "elapsed_seconds": 59.35,
+    "tables": {
+      "patients": {
+        "input": 3539,
+        "accepted": 3539,
+        "rejected": 0,
+        "duplicate": 0,
+        "reasons": {}
+      },
+      "conditions": {
+        "input": 35874,
+        "accepted": 35874,
+        "rejected": 0,
+        "duplicate": 0,
+        "reasons": {}
+      },
+      "medications": {
+        "input": 371210,
+        "accepted": 371210,
+        "rejected": 0,
+        "duplicate": 0,
+        "reasons": {
+          "repair:reversed_optional_date_cleared": 70
+        }
+      },
+      "observations": {
+        "input": 1480409,
+        "accepted": 1464520,
+        "rejected": 14640,
+        "duplicate": 1249,
+        "reasons": {
+          "reject:incompatible_lab_unit": 14640,
+          "remove:exact_duplicate": 1249,
+          "repair:canonical_unit_conversion": 12803,
+          "repair:missing_encounter_retained": 69531
+        }
+      }
+    },
+    "checks": {
+      "row_reconciliation": true,
+      "referential_integrity": true,
+      "pseudonym_format": true,
+      "canonical_units": true,
+      "audit_reconciliation": true
+    }
+  },
+  "catalog": {
+    "drugs": [
+      "abemaciclib",
+      "acetaminophen",
+      "acetaminophen / dextromethorphan hydrobromide / doxylamine succinate",
+      "acetaminophen / hydrocodone",
+      "acetaminophen / hydrocodone bitartrate",
+      "acetaminophen / oxycodone hydrochloride",
+      "albuterol",
+      "alendronic acid",
+      "alfentanil",
+      "allopurinol",
+      "alteplase",
+      "amiodarone hydrochloride",
+      "amlodipine",
+      "amoxicillin",
+      "amoxicillin / clavulanate",
+      "ampicillin",
+      "aspirin",
+      "astemizole",
+      "atomoxetine",
+      "atorvastatin",
+      "atropine sulfate",
+      "calcium carbonate",
+      "calcium carbonate / cholecalciferol / vitamin k",
+      "canagliflozin",
+      "captopril",
+      "carbamazepine",
+      "carvedilol",
+      "cefaclor",
+      "cefuroxime",
+      "cetirizine hydrochloride",
+      "chlorpheniramine maleate",
+      "cholecalciferol",
+      "ciprofloxacin",
+      "cisplatin",
+      "clavulanate",
+      "clonazepam",
+      "clopidogrel",
+      "colchicine",
+      "cyclophosphamide",
+      "cyclosporine modified",
+      "desflurane",
+      "dextromethorphan hydrobromide",
+      "diazepam",
+      "dienogest",
+      "digoxin",
+      "diphenhydramine hydrochloride",
+      "docetaxel",
+      "donepezil hydrochloride",
+      "donepezil hydrochloride / memantine hydrochloride",
+      "dornase alfa",
+      "doxorubicin hydrochloride",
+      "doxycycline monohydrate",
+      "doxylamine succinate",
+      "drospirenone",
+      "duloxetine",
+      "epinephrine",
+      "epirubicin hydrochloride",
+      "epoetin alfa",
+      "estradiol valerate",
+      "estradiol valerate / dienogest",
+      "ethinyl estradiol",
+      "ethinyl estradiol / drospirenone",
+      "ethinyl estradiol / etonogestrel",
+      "ethinyl estradiol / levonorgestrel",
+      "ethinyl estradiol / norelgestromin",
+      "ethinyl estradiol / norethindrone / ferrous fumarate",
+      "ethinyl estradiol / norgestimate",
+      "etonogestrel",
+      "etoposide",
+      "exemestane",
+      "fentanyl",
+      "ferrous fumarate",
+      "ferrous sulfate",
+      "fexofenadine hydrochloride",
+      "fluoxetine",
+      "fluticasone propionate",
+      "fluticasone propionate / salmeterol",
+      "fulvestrant",
+      "furosemide",
+      "galantamine",
+      "heparin sodium porcine",
+      "hyaluronidase-oysk",
+      "hyaluronidase-oysk / trastuzumab",
+      "hydrochlorothiazide",
+      "hydrocodone",
+      "hydrocodone bitartrate",
+      "hydrocortisone",
+      "ibuprofen",
+      "insulin human isophane",
+      "insulin human isophane / regular insulin human",
+      "insulin lispro",
+      "isoflurane",
+      "letrozole",
+      "leucovorin",
+      "leuprolide acetate",
+      "levonorgestrel",
+      "levothyroxine sodium",
+      "liraglutide",
+      "lisinopril",
+      "loratadine",
+      "losartan potassium",
+      "medroxyprogesterone acetate",
+      "memantine hydrochloride",
+      "meperidine hydrochloride",
+      "mestranol",
+      "mestranol / norethindrone",
+      "mestranol / norethynodrel",
+      "metformin",
+      "methotrexate",
+      "methylphenidate hydrochloride",
+      "midazolam",
+      "milnacipran hydrochloride",
+      "morphine sulfate",
+      "naproxen",
+      "naproxen sodium",
+      "neratinib",
+      "nicotine",
+      "nitrofurantoin",
+      "nitrofurantoin macrocrystals",
+      "nitroglycerin",
+      "norelgestromin",
+      "norethindrone",
+      "norethynodrel",
+      "norgestimate",
+      "ondansetron",
+      "oxaliplatin",
+      "oxycodone hydrochloride",
+      "paclitaxel",
+      "palbociclib",
+      "pancreatin",
+      "penicillin g",
+      "penicillin v potassium",
+      "phenazopyridine hydrochloride",
+      "piperacillin",
+      "piperacillin / tazobactam",
+      "prednisone",
+      "pregabalin",
+      "propofol",
+      "regular insulin human",
+      "remifentanil",
+      "ribociclib",
+      "rocuronium bromide",
+      "sacubitril",
+      "sacubitril / valsartan",
+      "salmeterol",
+      "sertraline",
+      "simvastatin",
+      "sodium chloride",
+      "sufentanil",
+      "tacrine",
+      "tamoxifen",
+      "tazobactam",
+      "terfenadine",
+      "trastuzumab",
+      "valsartan",
+      "verapamil hydrochloride",
+      "vitamin b12",
+      "vitamin k",
+      "warfarin sodium",
+      "zoledronic acid"
+    ],
+    "numeric_labs": [
+      {
+        "code": "10230-1",
+        "unit": "%"
+      },
+      {
+        "code": "10834-0",
+        "unit": "g/dL"
+      },
+      {
+        "code": "14959-1",
+        "unit": "mg/g"
+      },
+      {
+        "code": "1742-6",
+        "unit": "U/L"
+      },
+      {
+        "code": "1751-7",
+        "unit": "g/dL"
+      },
+      {
+        "code": "17861-6",
+        "unit": "mg/dL"
+      },
+      {
+        "code": "18262-6",
+        "unit": "mg/dL"
+      },
+      {
+        "code": "19123-9",
+        "unit": "mg/dL"
+      },
+      {
+        "code": "1920-8",
+        "unit": "U/L"
+      },
+      {
+        "code": "1975-2",
+        "unit": "mg/dL"
+      },
+      {
+        "code": "19926-5",
+        "unit": "%"
+      },
+      {
+        "code": "2028-9",
+        "unit": "mmol/L"
+      },
+      {
+        "code": "20505-4",
+        "unit": "mg/dL"
+      },
+      {
+        "code": "20565-8",
+        "unit": "mmol/L"
+      },
+      {
+        "code": "20570-8",
+        "unit": "%"
+      },
+      {
+        "code": "2069-3",
+        "unit": "mmol/L"
+      },
+      {
+        "code": "2075-0",
+        "unit": "mmol/L"
+      },
+      {
+        "code": "2085-9",
+        "unit": "mg/dL"
+      },
+      {
+        "code": "2093-3",
+        "unit": "mg/dL"
+      },
+      {
+        "code": "21000-5",
+        "unit": "fL"
+      },
+      {
+        "code": "2160-0",
+        "unit": "mg/dL"
+      },
+      {
+        "code": "2276-4",
+        "unit": "ug/L"
+      },
+      {
+        "code": "2339-0",
+        "unit": "mg/dL"
+      },
+      {
+        "code": "2345-7",
+        "unit": "mg/dL"
+      },
+      {
+        "code": "2498-4",
+        "unit": "ug/dL"
+      },
+      {
+        "code": "2500-7",
+        "unit": "ug/dL"
+      },
+      {
+        "code": "2502-3",
+        "unit": "%"
+      },
+      {
+        "code": "2571-8",
+        "unit": "mg/dL"
+      },
+      {
+        "code": "26453-1",
+        "unit": "10*6/uL"
+      },
+      {
+        "code": "26464-8",
+        "unit": "K/uL"
+      },
+      {
+        "code": "26515-7",
+        "unit": "K/uL"
+      },
+      {
+        "code": "2708-6",
+        "unit": "%"
+      },
+      {
+        "code": "2823-3",
+        "unit": "mmol/L"
+      },
+      {
+        "code": "2857-1",
+        "unit": "ng/mL"
+      },
+      {
+        "code": "2885-2",
+        "unit": "g/dL"
+      },
+      {
+        "code": "29463-7",
+        "unit": "kg"
+      },
+      {
+        "code": "2947-0",
+        "unit": "mmol/L"
+      },
+      {
+        "code": "2951-2",
+        "unit": "mmol/L"
+      },
+      {
+        "code": "3016-3",
+        "unit": "m[IU]/L"
+      },
+      {
+        "code": "3024-7",
+        "unit": "ng/dl"
+      },
+      {
+        "code": "30385-9",
+        "unit": "%"
+      },
+      {
+        "code": "30428-7",
+        "unit": "fL"
+      },
+      {
+        "code": "3094-0",
+        "unit": "mg/dL"
+      },
+      {
+        "code": "32207-3",
+        "unit": "fL"
+      },
+      {
+        "code": "32623-1",
+        "unit": "fL"
+      },
+      {
+        "code": "33037-3",
+        "unit": "mmol/L"
+      },
+      {
+        "code": "33728-7",
+        "unit": "cm"
+      },
+      {
+        "code": "33756-8",
+        "unit": "mm"
+      },
+      {
+        "code": "33762-6",
+        "unit": "pg/mL"
+      },
+      {
+        "code": "33914-3",
+        "unit": "mL/min/{1.73_m2}"
+      },
+      {
+        "code": "38265-5",
+        "unit": "{T-score}"
+      },
+      {
+        "code": "38483-4",
+        "unit": "mg/dL"
+      },
+      {
+        "code": "39156-5",
+        "unit": "kg/m2"
+      },
+      {
+        "code": "42719-5",
+        "unit": "mg/dL"
+      },
+      {
+        "code": "4544-3",
+        "unit": "%"
+      },
+      {
+        "code": "4548-4",
+        "unit": "%"
+      },
+      {
+        "code": "46240-8",
+        "unit": "{count}"
+      },
+      {
+        "code": "49765-1",
+        "unit": "mg/dL"
+      },
+      {
+        "code": "57905-2",
+        "unit": "ng/mL"
+      },
+      {
+        "code": "5792-7",
+        "unit": "mg/dL"
+      },
+      {
+        "code": "5797-6",
+        "unit": "mg/dL"
+      },
+      {
+        "code": "5803-2",
+        "unit": "pH"
+      },
+      {
+        "code": "5804-0",
+        "unit": "mg/dL"
+      },
+      {
+        "code": "5811-5",
+        "unit": "{nominal}"
+      },
+      {
+        "code": "59576-9",
+        "unit": "%"
+      },
+      {
+        "code": "6075-6",
+        "unit": "kU/L"
+      },
+      {
+        "code": "6082-2",
+        "unit": "kU/L"
+      },
+      {
+        "code": "6085-5",
+        "unit": "kU/L"
+      },
+      {
+        "code": "6095-4",
+        "unit": "kU/L"
+      },
+      {
+        "code": "6106-9",
+        "unit": "kU/L"
+      },
+      {
+        "code": "6158-0",
+        "unit": "kU/L"
+      },
+      {
+        "code": "6189-5",
+        "unit": "kU/L"
+      },
+      {
+        "code": "6206-7",
+        "unit": "kU/L"
+      },
+      {
+        "code": "6246-3",
+        "unit": "kU/L"
+      },
+      {
+        "code": "6248-9",
+        "unit": "kU/L"
+      },
+      {
+        "code": "6273-7",
+        "unit": "kU/L"
+      },
+      {
+        "code": "6276-0",
+        "unit": "kU/L"
+      },
+      {
+        "code": "6298-4",
+        "unit": "mmol/L"
+      },
+      {
+        "code": "6299-2",
+        "unit": "mg/dL"
+      },
+      {
+        "code": "66519-0",
+        "unit": "%"
+      },
+      {
+        "code": "66524-0",
+        "unit": "%"
+      },
+      {
+        "code": "66529-9",
+        "unit": "%"
+      },
+      {
+        "code": "66534-9",
+        "unit": "%"
+      },
+      {
+        "code": "6690-2",
+        "unit": "10*3/uL"
+      },
+      {
+        "code": "6768-6",
+        "unit": "U/L"
+      },
+      {
+        "code": "6833-8",
+        "unit": "kU/L"
+      },
+      {
+        "code": "6844-5",
+        "unit": "kU/L"
+      },
+      {
+        "code": "718-7",
+        "unit": "g/dL"
+      },
+      {
+        "code": "71970-8",
+        "unit": "units"
+      },
+      {
+        "code": "71972-4",
+        "unit": "units"
+      },
+      {
+        "code": "72106-8",
+        "unit": "{score}"
+      },
+      {
+        "code": "72514-3",
+        "unit": "{score}"
+      },
+      {
+        "code": "7258-7",
+        "unit": "kU/L"
+      },
+      {
+        "code": "74006-8",
+        "unit": "kg"
+      },
+      {
+        "code": "75443-2",
+        "unit": "{nominal}"
+      },
+      {
+        "code": "77606-2",
+        "unit": "%"
+      },
+      {
+        "code": "777-3",
+        "unit": "10*3/uL"
+      },
+      {
+        "code": "785-6",
+        "unit": "pg"
+      },
+      {
+        "code": "786-4",
+        "unit": "g/dL"
+      },
+      {
+        "code": "787-2",
+        "unit": "fL"
+      },
+      {
+        "code": "788-0",
+        "unit": "%"
+      },
+      {
+        "code": "789-8",
+        "unit": "10*6/uL"
+      },
+      {
+        "code": "8302-2",
+        "unit": "cm"
+      },
+      {
+        "code": "8310-5",
+        "unit": "Cel"
+      },
+      {
+        "code": "84215-3",
+        "unit": "{nominal}"
+      },
+      {
+        "code": "8462-4",
+        "unit": "mm[Hg]"
+      },
+      {
+        "code": "8480-6",
+        "unit": "mm[Hg]"
+      },
+      {
+        "code": "85343-2",
+        "unit": "{#}"
+      },
+      {
+        "code": "85344-0",
+        "unit": "{#}"
+      },
+      {
+        "code": "85352-3",
+        "unit": "{#}"
+      },
+      {
+        "code": "8867-4",
+        "unit": "/min"
+      },
+      {
+        "code": "89579-7",
+        "unit": "pg/mL"
+      },
+      {
+        "code": "9279-1",
+        "unit": "/min"
+      },
+      {
+        "code": "9843-4",
+        "unit": "cm"
+      },
+      {
+        "code": "DALY",
+        "unit": "a"
+      },
+      {
+        "code": "QALY",
+        "unit": "a"
+      },
+      {
+        "code": "QOLS",
+        "unit": "{score}"
+      }
+    ],
+    "official_query": {
+      "diagnosis_code": "44054006",
+      "drug": "metformin",
+      "min_age_at_first_drug": 18,
+      "lab_code": "4548-4",
+      "lab_comparator": "gt",
+      "lab_value": 5.7,
+      "lab_after_first_drug": true
+    }
+  },
+  "official": {
+    "status": "released",
+    "count": 66,
+    "minimum_cohort": 10,
+    "receipt": {
+      "dataset_sha256": "197366de47ceeaf73ddc07d19ed003663f12a6b543c59ed857779198e8499e62",
+      "pipeline_version": "0.2.0",
+      "catalog_sha256": "9603c36ece0aad8042e4379495501ddb5d7cb69c68d4c999a08da519ff08d874",
+      "criteria": {
+        "diagnosis_code": "44054006",
+        "drug": "metformin",
+        "min_age_at_first_drug": 18,
+        "lab_code": "4548-4",
+        "lab_comparator": "gt",
+        "lab_value": 5.7,
+        "lab_after_first_drug": true
+      },
+      "query_engine_version": "1",
+      "count": 66,
+      "receipt_sha256": "c95b2c3ba477c8d9b500c96afd309b715e534b731ce43cc5bfb6ed21c8febc00",
+      "unit": "%",
+      "generated_at": "2026-12-27T16:32:44.062655+00:00",
+      "method": "Distinct patients; earliest drug date; written calendar days; diagnosis at any date."
+    }
+  },
+  "examples": [
+    {
+      "label": "Official study",
+      "query": {
+        "lab_after_first_drug": true,
+        "diagnosis_code": "44054006",
+        "drug": "metformin",
+        "min_age_at_first_drug": 18,
+        "lab_code": "4548-4",
+        "lab_comparator": "gt",
+        "lab_value": 5.7
+      },
+      "result": {
+        "status": "released",
+        "count": 66,
+        "minimum_cohort": 10,
+        "receipt": {
+          "dataset_sha256": "197366de47ceeaf73ddc07d19ed003663f12a6b543c59ed857779198e8499e62",
+          "pipeline_version": "0.2.0",
+          "catalog_sha256": "9603c36ece0aad8042e4379495501ddb5d7cb69c68d4c999a08da519ff08d874",
+          "criteria": {
+            "diagnosis_code": "44054006",
+            "drug": "metformin",
+            "min_age_at_first_drug": 18,
+            "lab_code": "4548-4",
+            "lab_comparator": "gt",
+            "lab_value": 5.7,
+            "lab_after_first_drug": true
+          },
+          "query_engine_version": "1",
+          "count": 66,
+          "receipt_sha256": "c95b2c3ba477c8d9b500c96afd309b715e534b731ce43cc5bfb6ed21c8febc00",
+          "unit": "%",
+          "generated_at": "2026-12-27T16:32:44.099912+00:00",
+          "method": "Distinct patients; earliest drug date; written calendar days; diagnosis at any date."
+        }
+      }
+    },
+    {
+      "label": "Type 2 diabetes at any date",
+      "query": {
+        "lab_after_first_drug": false,
+        "diagnosis_code": "44054006"
+      },
+      "result": {
+        "status": "released",
+        "count": 382,
+        "minimum_cohort": 10,
+        "receipt": {
+          "dataset_sha256": "197366de47ceeaf73ddc07d19ed003663f12a6b543c59ed857779198e8499e62",
+          "pipeline_version": "0.2.0",
+          "catalog_sha256": "9603c36ece0aad8042e4379495501ddb5d7cb69c68d4c999a08da519ff08d874",
+          "criteria": {
+            "diagnosis_code": "44054006",
+            "lab_after_first_drug": false
+          },
+          "query_engine_version": "1",
+          "count": 382,
+          "receipt_sha256": "1bfbbd2256a0c07a4c9d0193e7dfa177ea47ba209faddb38079840b2258eb7e1",
+          "unit": null,
+          "generated_at": "2026-12-27T16:32:44.129550+00:00",
+          "method": "Distinct patients; earliest drug date; written calendar days; diagnosis at any date."
+        }
+      }
+    },
+    {
+      "label": "Any metformin prescription",
+      "query": {
+        "lab_after_first_drug": false,
+        "drug": "metformin"
+      },
+      "result": {
+        "status": "released",
+        "count": 215,
+        "minimum_cohort": 10,
+        "receipt": {
+          "dataset_sha256": "197366de47ceeaf73ddc07d19ed003663f12a6b543c59ed857779198e8499e62",
+          "pipeline_version": "0.2.0",
+          "catalog_sha256": "9603c36ece0aad8042e4379495501ddb5d7cb69c68d4c999a08da519ff08d874",
+          "criteria": {
+            "drug": "metformin",
+            "lab_after_first_drug": false
+          },
+          "query_engine_version": "1",
+          "count": 215,
+          "receipt_sha256": "60c8a7f296df2b7dfee21dd2fad3795b903ec9d3e8cb68dd13b26e7b91f82077",
+          "unit": null,
+          "generated_at": "2026-12-27T16:32:44.177606+00:00",
+          "method": "Distinct patients; earliest drug date; written calendar days; diagnosis at any date."
+        }
+      }
+    },
+    {
+      "label": "HbA1c above 5.7% at any date",
+      "query": {
+        "lab_after_first_drug": false,
+        "lab_code": "4548-4",
+        "lab_comparator": "gt",
+        "lab_value": 5.7
+      },
+      "result": {
+        "status": "released",
+        "count": 1400,
+        "minimum_cohort": 10,
+        "receipt": {
+          "dataset_sha256": "197366de47ceeaf73ddc07d19ed003663f12a6b543c59ed857779198e8499e62",
+          "pipeline_version": "0.2.0",
+          "catalog_sha256": "9603c36ece0aad8042e4379495501ddb5d7cb69c68d4c999a08da519ff08d874",
+          "criteria": {
+            "lab_code": "4548-4",
+            "lab_comparator": "gt",
+            "lab_value": 5.7,
+            "lab_after_first_drug": false
+          },
+          "query_engine_version": "1",
+          "count": 1400,
+          "receipt_sha256": "5d9cc354c51f56a15881bde2ad2c78a9b73985d38bd9bba05be84ce56703bc56",
+          "unit": "%",
+          "generated_at": "2026-12-27T16:32:44.206605+00:00",
+          "method": "Distinct patients; earliest drug date; written calendar days; diagnosis at any date."
+        }
+      }
+    },
+    {
+      "label": "Official study with HbA1c above 6.0%",
+      "query": {
+        "lab_after_first_drug": true,
+        "diagnosis_code": "44054006",
+        "drug": "metformin",
+        "min_age_at_first_drug": 18,
+        "lab_code": "4548-4",
+        "lab_comparator": "gt",
+        "lab_value": 6
+      },
+      "result": {
+        "status": "released",
+        "count": 36,
+        "minimum_cohort": 10,
+        "receipt": {
+          "dataset_sha256": "197366de47ceeaf73ddc07d19ed003663f12a6b543c59ed857779198e8499e62",
+          "pipeline_version": "0.2.0",
+          "catalog_sha256": "9603c36ece0aad8042e4379495501ddb5d7cb69c68d4c999a08da519ff08d874",
+          "criteria": {
+            "diagnosis_code": "44054006",
+            "drug": "metformin",
+            "min_age_at_first_drug": 18,
+            "lab_code": "4548-4",
+            "lab_comparator": "gt",
+            "lab_value": 6.0,
+            "lab_after_first_drug": true
+          },
+          "query_engine_version": "1",
+          "count": 36,
+          "receipt_sha256": "74f7aa09982e4f370c2a94dfff3d3f2120cda3d299d9e07d0f886aaa418202a2",
+          "unit": "%",
+          "generated_at": "2026-12-27T16:32:44.240946+00:00",
+          "method": "Distinct patients; earliest drug date; written calendar days; diagnosis at any date."
+        }
+      }
+    },
+    {
+      "label": "Suppression test",
+      "query": {
+        "lab_after_first_drug": false,
+        "diagnosis_code": "999999999999999999"
+      },
+      "result": {
+        "status": "suppressed",
+        "minimum_cohort": 10,
+        "message": "Result not released: minimum cohort threshold not met."
+      }
+    }
+  ]
+}

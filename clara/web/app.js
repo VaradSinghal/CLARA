@@ -145,6 +145,7 @@ async function init() {
       return;
     }
     let report = await json("/api/quality");
+    if (cat.examples) configureDemo(cat.examples);
     drawQuality(report);
     let result = await json("/api/official");
     officialResult = result;
@@ -504,6 +505,58 @@ $("test-all").onclick = async () => {
 openPage("overview");
 wave();
 init().then(() => {
-  sync();
+  if (!form.querySelector(".actions").hidden) sync();
   charts();
 });
+
+function configureDemo(examples) {
+  $("connection").textContent = "Synthetic demo · Saved results";
+  const picker = el("select");
+  const label = el("label", "Choose a saved query");
+  label.append(picker);
+  const hint = el(
+    "p",
+    "These examples use precomputed aggregates. Run CLARA locally for custom queries.",
+  );
+  form.before(label, hint);
+  const controls = form.querySelectorAll("input,select");
+  examples.forEach((example, index) =>
+    picker.add(new Option(example.label, index)),
+  );
+  function choose() {
+    const q = examples[picker.selectedIndex].query;
+    for (const control of controls) {
+      if (control.type === "checkbox")
+        control.checked = Boolean(q[control.name]);
+      else control.value = q[control.name] ?? "";
+      control.disabled = true;
+    }
+    $("criteria").textContent = describe(q);
+    $("query-count").textContent = "—";
+    $("query-state").textContent = "Loading…";
+    $("query-detail").textContent = "";
+    const current = ++revision;
+    post(q)
+      .then((result) => {
+        if (current !== revision) return;
+        showResult(result, "query-count", "query-state");
+        $("query-detail").textContent =
+          result.status === "released"
+            ? "Saved aggregate from the synthetic dataset."
+            : result.message;
+      })
+      .catch((error) => notice(error.message));
+  }
+  picker.onchange = choose;
+  form.querySelector(".actions").hidden = true;
+  form.onsubmit = (e) => e.preventDefault();
+  $("open-official").onclick = () => {
+    picker.selectedIndex = 0;
+    choose();
+  };
+  $("privacy").querySelector("article > p").textContent =
+    "The demo checks its query allowlist and a saved suppression response. The local test suite exercises the database rules.";
+  $("cohort").querySelector("article > p").textContent =
+    "Review the filters behind each result.";
+  choose();
+}

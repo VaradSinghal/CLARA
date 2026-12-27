@@ -81,3 +81,9 @@ The activity endpoint uses a fixed set of domains and returns up to 40 annual to
 ## Data attribution
 
 The hackathon extract comes from the [Coherent Data Set](https://registry.opendata.aws/synthea-coherent-data/) by MITRE, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This repository includes derived normalization rules and aggregate analysis. Use the four-file extract linked in the official brief to reproduce the figures.
+
+## Vercel demo
+
+Vercel uses the root FastAPI entry point in app.py. It serves a read-only snapshot of the official synthetic build, with five released examples and one suppression case. The sample picker replaces free-form queries. Privacy tests here check the allowlist and the saved response. Use the local app for live calculations and pipeline tests.
+
+Regenerate the snapshot with `python export_demo.py` after building the official synthetic dataset. Review clara/demo.json before publication. Never run this export on private data. For a minimal deployment, include app.py, clara/web/, clara/demo.json and a requirements.txt with FastAPI. Use the FastAPI framework preset and default build settings.

@@ -1,0 +1,15 @@
+output/
+private-data/
+data/
+*.key
+*.db
+*.duckdb*
+*.csv
+*.zip
+*.parquet
+.env*
+**/__pycache__/
+.pytest_cache/
+tests/
+docs/
+.venv/
