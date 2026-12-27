@@ -55,9 +55,48 @@ function tableRow(target, values) {
   for (let v of values) tr.append(el("td", String(v)));
   $(target).append(tr);
 }
+function describe(q) {
+  const terms = [];
+  if (q.diagnosis_code)
+    terms.push(
+      q.diagnosis_code === "44054006"
+        ? "Type 2 diabetes"
+        : "SNOMED " + q.diagnosis_code,
+    );
+  if (q.drug) terms.push(q.drug);
+  if (q.min_age_at_first_drug != null)
+    terms.push("age ≥ " + q.min_age_at_first_drug + " at first prescription");
+  if (q.lab_code)
+    terms.push(
+      (q.lab_code === "4548-4" ? "HbA1c" : "Lab " + q.lab_code) +
+        " " +
+        { gt: ">", gte: "≥", lt: "<", lte: "≤", eq: "=" }[q.lab_comparator] +
+        " " +
+        q.lab_value +
+        " " +
+        (units[q.lab_code] || "") +
+        (q.lab_after_first_drug ? " on a later day" : ""),
+    );
+  return terms.join(" · ");
+}
+const units = {};
 function keepReceipt(r) {
   if (r.status === "released") {
     latest = r.receipt;
+    const summary = $("receipt-summary");
+    summary.replaceChildren();
+    for (const [label, value] of [
+      ["Eligible patients", format(r.count)],
+      ["Criteria", describe(latest.criteria)],
+      ["Generated", new Date(latest.generated_at).toLocaleString()],
+      ["Pipeline", latest.pipeline_version],
+      ["Dataset SHA-256", latest.dataset_sha256],
+      ["Receipt SHA-256", latest.receipt_sha256],
+    ]) {
+      let row = el("div");
+      row.append(el("dt", label), el("dd", value));
+      summary.append(row);
+    }
     $("receipt-content").textContent = JSON.stringify(latest, null, 2);
     $("download").disabled = false;
   }
@@ -87,7 +126,11 @@ async function init() {
       $("drugs").append(o);
     }
     for (let lab of cat.numeric_labs) {
-      let o = el("option", lab.code + " · " + lab.unit);
+      units[lab.code] = lab.unit;
+      let o = el(
+        "option",
+        (lab.code === "4548-4" ? "HbA1c · " : "") + lab.code + " · " + lab.unit,
+      );
       o.value = lab.code;
       $("labs").append(o);
     }
@@ -105,6 +148,7 @@ async function init() {
     drawQuality(report);
     let result = await json("/api/official");
     officialResult = result;
+    $("criteria").textContent = describe(officialCriteria);
     showResult(result, "official-count", "official-state");
     showResult(result, "query-count", "query-state");
   } catch (e) {
@@ -132,16 +176,22 @@ $("query-form").addEventListener("submit", async (e) => {
     q.lab_value = Number(f.get("lab_value"));
     q.lab_after_first_drug = f.has("lab_after_first_drug") && Boolean(q.drug);
   }
+  const run = ++revision;
+  $("criteria").textContent = describe(q);
+  $("query-count").textContent = "—";
+  $("query-detail").textContent = "";
   try {
     notice("");
     $("query-state").textContent = "Running query…";
     let result = await post(q);
+    if (run !== revision) return;
     showResult(result, "query-count", "query-state");
     $("query-detail").textContent =
       result.status === "released"
         ? "Receipt available for this released result."
         : "Minimum cohort not met; no count or receipt released.";
   } catch (err) {
+    if (run !== revision) return;
     $("query-count").textContent = "—";
     $("query-state").textContent = "Query refused";
     notice(err.message);
@@ -218,7 +268,13 @@ function drawQuality(report) {
     let tile = el("div", undefined, "metric"),
       head = el("div", title);
     head.prepend(icon(i));
-    tile.append(head, el("strong", format(sum(key))));
+    const sub =
+      key === "input"
+        ? "Across " + tables.length + " files"
+        : sum("input")
+          ? ((100 * sum(key)) / sum("input")).toFixed(2) + "% of source rows"
+          : "No source rows";
+    tile.append(head, el("strong", format(sum(key))), el("span", sub, "sub"));
     $("metrics").append(tile);
   });
   for (let [name, t] of tables) {
@@ -295,7 +351,7 @@ function plot() {
   function draw(index) {
     c.clearRect(0, 0, w, h);
     c.font = "11px Arial";
-    c.fillStyle = "#71778b";
+    c.fillStyle = "#a2a5b9";
     c.textAlign = "right";
     for (let i = 0; i <= 4; i++) {
       let y = b - 38 * i;
@@ -304,7 +360,7 @@ function plot() {
         l - 9,
         y + 4,
       );
-      c.strokeStyle = "#e8eaf2";
+      c.strokeStyle = "#2b2d39";
       c.beginPath();
       c.moveTo(l, y);
       c.lineTo(r, y);
@@ -312,13 +368,13 @@ function plot() {
     }
     c.textAlign = "center";
     let grad = c.createLinearGradient(0, 10, 0, b);
-    grad.addColorStop(0, "#7563ed55");
-    grad.addColorStop(1, "#7563ed04");
+    grad.addColorStop(0, "#828bff65");
+    grad.addColorStop(1, "#828bff03");
     years.forEach((year, i) => {
       let x = l + dx * i,
         n = dataset[domain][year],
         prev = dataset[domain][year - 1];
-      c.fillStyle = "#71778b";
+      c.fillStyle = "#a2a5b9";
       if ((years.length - 1 - i) % Math.ceil(54 / dx) === 0)
         c.fillText(year, x, 189);
       if (!n) return;
@@ -328,7 +384,7 @@ function plot() {
         c.beginPath();
         c.moveTo(x - dx, py);
         c.lineTo(x, y);
-        c.strokeStyle = "#6451dc";
+        c.strokeStyle = "#969fff";
         c.lineWidth = 2.5;
         c.stroke();
         c.lineWidth = 1;
@@ -341,7 +397,7 @@ function plot() {
       if (i === index || (!prev && !dataset[domain][year + 1])) {
         c.beginPath();
         c.arc(x, y, 4, 0, 7);
-        c.fillStyle = "#5743d6";
+        c.fillStyle = "#c7caff";
         c.fill();
       }
     });
@@ -385,26 +441,38 @@ async function charts() {
   plot();
 }
 function wave() {
-  let c = $("wave").getContext("2d");
-  c.canvas.width = 850;
-  c.canvas.height = 800;
-  for (let j = 0; j < 58; j++) {
-    c.beginPath();
-    c.moveTo(230 + j * 4, 840);
-    c.bezierCurveTo(
-      810 + j * 3,
-      600 - j * 5,
-      375 + j * 7,
-      330 + j * 5,
-      920,
-      40 + j * 9,
-    );
-    c.strokeStyle = "rgba(190,213,255," + (0.12 + j * 0.006) + ")";
-    c.lineWidth = 1.6;
-    c.stroke();
+  const canvas = $("wave"),
+    c = canvas.getContext("2d");
+  canvas.width = 850;
+  canvas.height = 800;
+  for (let i = 0; i < 108; i++) {
+    const y = i * 8 - 20,
+      a = i * 0.105,
+      center = 785 - 0.2 * y,
+      offset = 115 * Math.sin(a);
+    const x1 = center + offset,
+      x2 = center - offset;
+    if (i % 3 === 0) {
+      c.strokeStyle = "#acaeff42";
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(x1, y);
+      c.lineTo(x2, y + 25);
+      c.stroke();
+    }
+    for (const [x, z, d] of [
+      [x1, y, Math.cos(a)],
+      [x2, y + 25, -Math.cos(a)],
+    ]) {
+      c.beginPath();
+      c.arc(x, z, 4 + d, 0, 2 * Math.PI);
+      c.fillStyle = "rgba(185,192,255," + (0.5 + 0.27 * d) + ")";
+      c.fill();
+    }
   }
 }
 const form = $("query-form");
+let revision = 0;
 function sync() {
   const f = form.elements;
   f.min_age_at_first_drug.disabled = !f.drug.value;
@@ -412,12 +480,16 @@ function sync() {
   f.lab_after_first_drug.disabled = !f.lab_code.value || !f.drug.value;
 }
 form.oninput = () => {
+  revision++;
+  $("criteria").textContent = "";
   sync();
   $("query-count").textContent = "—";
   $("query-state").textContent = "Run to update result";
   $("query-detail").textContent = "";
 };
 function resetOfficial() {
+  revision++;
+  if (officialCriteria) $("criteria").textContent = describe(officialCriteria);
   if (officialResult) keepReceipt(officialResult);
   applyOfficial();
   sync();
@@ -426,6 +498,10 @@ function resetOfficial() {
   $("query-detail").textContent = "Official research question";
 }
 $("open-official").onclick = $("reset").onclick = resetOfficial;
+$("test-all").onclick = async () => {
+  await Promise.all([check("selector"), check("small")]);
+};
+openPage("overview");
 wave();
 init().then(() => {
   sync();

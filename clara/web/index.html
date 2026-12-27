@@ -202,6 +202,7 @@
             </article>
             <article class="card">
               <h2>Research result</h2>
+              <p id="criteria"></p>
               <div class="answer result">
                 <strong id="query-count">—</strong
                 ><span id="query-state"
@@ -217,7 +218,10 @@
         </section>
         <section id="privacy" class="page" hidden>
           <article class="card">
-            <h2>Disclosure controls</h2>
+            <div class="row">
+              <h2>Disclosure controls</h2>
+              <button class="primary" id="test-all">Run both tests</button>
+            </div>
             <p>
               These safe checks execute against the aggregate API. Pipeline
               injection tests are independently runnable via
@@ -253,7 +257,11 @@
               Contains the released count, query definition, source fingerprint
               and rule version. No patient records.
             </p>
-            <pre id="receipt-content">No released answer yet.</pre>
+            <dl id="receipt-summary"></dl>
+            <details>
+              <summary>Inspect JSON</summary>
+              <pre id="receipt-content">No released answer yet.</pre>
+            </details>
             <button class="primary" id="download" disabled>
               Download JSON
             </button>
