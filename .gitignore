@@ -1,0 +1,16 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+*.duckdb
+*.duckdb.wal
+*.key
+private-data/
+data/
+output/
+*.zip
+*.csv
+*.parquet
+*.db
+*.pem
+.env.*
