@@ -1,0 +1,990 @@
+{
+  "version": "coherent-v1",
+  "medications": {
+    "1000126": "medroxyprogesterone acetate",
+    "1014676": "cetirizine hydrochloride",
+    "1014678": "cetirizine hydrochloride",
+    "1043400": "acetaminophen / dextromethorphan hydrobromide / doxylamine succinate",
+    "1049221": "acetaminophen / oxycodone hydrochloride",
+    "1049630": "diphenhydramine hydrochloride",
+    "1049635": "acetaminophen / oxycodone hydrochloride",
+    "105078": "penicillin g",
+    "105585": "methotrexate",
+    "106258": "hydrocortisone",
+    "106892": "insulin human isophane / regular insulin human",
+    "1091392": "methylphenidate hydrochloride",
+    "1094107": "phenazopyridine hydrochloride",
+    "1100184": "donepezil hydrochloride",
+    "1114085": "zoledronic acid",
+    "1190795": "atropine sulfate",
+    "1234995": "rocuronium bromide",
+    "1359133": "ethinyl estradiol / norethindrone / ferrous fumarate",
+    "1362805": "calcium carbonate / cholecalciferol / vitamin k",
+    "1363309": "chlorpheniramine maleate",
+    "1366343": "levonorgestrel",
+    "1367439": "ethinyl estradiol / etonogestrel",
+    "1373463": "canagliflozin",
+    "141918": "terfenadine",
+    "1534809": "ethinyl estradiol / norelgestromin",
+    "1599803": "donepezil hydrochloride / memantine hydrochloride",
+    "1601380": "palbociclib",
+    "1605257": "levonorgestrel",
+    "1650142": "doxycycline monohydrate",
+    "1652673": "doxycycline monohydrate",
+    "1656354": "sacubitril / valsartan",
+    "1659149": "piperacillin / tazobactam",
+    "1659263": "heparin sodium porcine",
+    "1660014": "epinephrine",
+    "1665227": "ciprofloxacin",
+    "1719286": "furosemide",
+    "1723208": "alfentanil",
+    "1729584": "remifentanil",
+    "1732136": "morphine sulfate",
+    "1732186": "epirubicin hydrochloride",
+    "1734340": "etoposide",
+    "1734919": "cyclophosphamide",
+    "1735006": "fentanyl",
+    "1736776": "oxaliplatin",
+    "1736854": "cisplatin",
+    "1740467": "ondansetron",
+    "1790099": "doxorubicin hydrochloride",
+    "1803932": "leucovorin",
+    "1804799": "alteplase",
+    "1808217": "propofol",
+    "1809104": "sufentanil",
+    "1856546": "levonorgestrel",
+    "1860154": "oxycodone hydrochloride",
+    "1860480": "docetaxel",
+    "1870230": "epinephrine",
+    "1873983": "ribociclib",
+    "1940648": "neratinib",
+    "1946840": "abemaciclib",
+    "197319": "allopurinol",
+    "197361": "amlodipine",
+    "197378": "astemizole",
+    "197541": "colchicine",
+    "197591": "diazepam",
+    "197604": "digoxin",
+    "198014": "naproxen",
+    "198031": "nicotine",
+    "198240": "tamoxifen",
+    "198405": "ibuprofen",
+    "198767": "pancreatin",
+    "200033": "carvedilol",
+    "200064": "letrozole",
+    "2001499": "vitamin b12",
+    "204892": "clonazepam",
+    "205532": "dornase alfa",
+    "205923": "epoetin alfa",
+    "2119714": "hyaluronidase-oysk / trastuzumab",
+    "2123111": "albuterol",
+    "235389": "mestranol / norethynodrel",
+    "241834": "cyclosporine modified",
+    "243670": "aspirin",
+    "259255": "atorvastatin",
+    "308136": "amlodipine",
+    "308182": "amoxicillin",
+    "308192": "amoxicillin",
+    "308971": "carbamazepine",
+    "309043": "cefaclor",
+    "309045": "cefaclor",
+    "309097": "cefuroxime",
+    "309362": "clopidogrel",
+    "309845": "diazepam",
+    "310261": "exemestane",
+    "310325": "ferrous sulfate",
+    "310385": "fluoxetine",
+    "310436": "galantamine",
+    "310798": "hydrochlorothiazide",
+    "310965": "ibuprofen",
+    "311372": "loratadine",
+    "311700": "midazolam",
+    "311989": "nitrofurantoin",
+    "311995": "nitrofurantoin macrocrystals",
+    "312615": "prednisone",
+    "312617": "prednisone",
+    "312938": "sertraline",
+    "312961": "simvastatin",
+    "313002": "sodium chloride",
+    "313185": "tacrine",
+    "313782": "acetaminophen",
+    "313820": "acetaminophen",
+    "313988": "furosemide",
+    "314076": "lisinopril",
+    "314077": "lisinopril",
+    "314231": "simvastatin",
+    "389221": "etonogestrel",
+    "477045": "chlorpheniramine maleate",
+    "483438": "pregabalin",
+    "542347": "isoflurane",
+    "562251": "amoxicillin / clavulanate",
+    "562366": "desflurane",
+    "583214": "paclitaxel",
+    "596926": "duloxetine",
+    "608139": "atomoxetine",
+    "665078": "loratadine",
+    "705129": "nitroglycerin",
+    "727762": "fulvestrant",
+    "748856": "ethinyl estradiol / drospirenone",
+    "748879": "ethinyl estradiol / levonorgestrel",
+    "748962": "norethindrone",
+    "749762": "ethinyl estradiol / levonorgestrel",
+    "749785": "ethinyl estradiol / norgestimate",
+    "749882": "mestranol / norethindrone",
+    "751905": "ethinyl estradiol / norgestimate",
+    "752899": "leuprolide acetate",
+    "757594": "norethindrone",
+    "789980": "ampicillin",
+    "807283": "levonorgestrel",
+    "831533": "norethindrone",
+    "833036": "captopril",
+    "833135": "milnacipran hydrochloride",
+    "834061": "penicillin v potassium",
+    "834102": "penicillin v potassium",
+    "834357": "amiodarone hydrochloride",
+    "849574": "naproxen sodium",
+    "855332": "warfarin sodium",
+    "856980": "acetaminophen / hydrocodone",
+    "856987": "acetaminophen / hydrocodone bitartrate",
+    "857005": "acetaminophen / hydrocodone bitartrate",
+    "860975": "metformin",
+    "861467": "meperidine hydrochloride",
+    "865098": "insulin lispro",
+    "895994": "fluticasone propionate",
+    "896209": "fluticasone propionate / salmeterol",
+    "897122": "liraglutide",
+    "897718": "verapamil hydrochloride",
+    "904419": "alendronic acid",
+    "966222": "levothyroxine sodium",
+    "978950": "estradiol valerate / dienogest",
+    "979492": "losartan potassium",
+    "996740": "memantine hydrochloride",
+    "997223": "donepezil hydrochloride",
+    "997488": "fexofenadine hydrochloride",
+    "997501": "fexofenadine hydrochloride"
+  },
+  "numeric_units": {
+    "10230-1": {
+      "unit": "%",
+      "factors": {
+        "%": 1
+      }
+    },
+    "10834-0": {
+      "unit": "g/dL",
+      "factors": {
+        "g/dL": 1,
+        "g/L": 0.1
+      }
+    },
+    "14959-1": {
+      "unit": "mg/g",
+      "factors": {
+        "mg/g": 1
+      }
+    },
+    "1742-6": {
+      "unit": "U/L",
+      "factors": {
+        "U/L": 1,
+        "[iU]/L": 1
+      }
+    },
+    "1751-7": {
+      "unit": "g/dL",
+      "factors": {
+        "g/dL": 1
+      }
+    },
+    "17861-6": {
+      "unit": "mg/dL",
+      "factors": {
+        "mg/dL": 1
+      }
+    },
+    "18262-6": {
+      "unit": "mg/dL",
+      "factors": {
+        "mg/dL": 1
+      }
+    },
+    "19123-9": {
+      "unit": "mg/dL",
+      "factors": {
+        "mg/dL": 1
+      }
+    },
+    "1920-8": {
+      "unit": "U/L",
+      "factors": {
+        "U/L": 1,
+        "[iU]/L": 1
+      }
+    },
+    "1975-2": {
+      "unit": "mg/dL",
+      "factors": {
+        "mg/dL": 1
+      }
+    },
+    "19926-5": {
+      "unit": "%",
+      "factors": {
+        "%": 1
+      }
+    },
+    "2028-9": {
+      "unit": "mmol/L",
+      "factors": {
+        "mmol/L": 1
+      }
+    },
+    "20505-4": {
+      "unit": "mg/dL",
+      "factors": {
+        "mg/dL": 1
+      }
+    },
+    "20565-8": {
+      "unit": "mmol/L",
+      "factors": {
+        "mmol/L": 1
+      }
+    },
+    "20570-8": {
+      "unit": "%",
+      "factors": {
+        "%": 1
+      }
+    },
+    "2069-3": {
+      "unit": "mmol/L",
+      "factors": {
+        "mmol/L": 1
+      }
+    },
+    "2075-0": {
+      "unit": "mmol/L",
+      "factors": {
+        "mmol/L": 1
+      }
+    },
+    "2085-9": {
+      "unit": "mg/dL",
+      "factors": {
+        "mg/dL": 1
+      }
+    },
+    "2093-3": {
+      "unit": "mg/dL",
+      "factors": {
+        "mg/dL": 1
+      }
+    },
+    "21000-5": {
+      "unit": "fL",
+      "factors": {
+        "fL": 1
+      }
+    },
+    "2160-0": {
+      "unit": "mg/dL",
+      "factors": {
+        "mg/dL": 1
+      }
+    },
+    "2276-4": {
+      "unit": "ug/L",
+      "factors": {
+        "ug/L": 1
+      }
+    },
+    "2339-0": {
+      "unit": "mg/dL",
+      "factors": {
+        "mg/dL": 1
+      }
+    },
+    "2345-7": {
+      "unit": "mg/dL",
+      "factors": {
+        "mg/dL": 1
+      }
+    },
+    "2498-4": {
+      "unit": "ug/dL",
+      "factors": {
+        "ug/dL": 1
+      }
+    },
+    "2500-7": {
+      "unit": "ug/dL",
+      "factors": {
+        "ug/dL": 1
+      }
+    },
+    "2502-3": {
+      "unit": "%",
+      "factors": {
+        "%": 1
+      }
+    },
+    "2571-8": {
+      "unit": "mg/dL",
+      "factors": {
+        "mg/dL": 1
+      }
+    },
+    "26453-1": {
+      "unit": "10*6/uL",
+      "factors": {
+        "10*6/uL": 1
+      }
+    },
+    "26464-8": {
+      "unit": "K/uL",
+      "factors": {
+        "K/uL": 1
+      }
+    },
+    "26515-7": {
+      "unit": "K/uL",
+      "factors": {
+        "K/uL": 1
+      }
+    },
+    "2708-6": {
+      "unit": "%",
+      "factors": {
+        "%": 1
+      }
+    },
+    "2823-3": {
+      "unit": "mmol/L",
+      "factors": {
+        "mmol/L": 1
+      }
+    },
+    "2857-1": {
+      "unit": "ng/mL",
+      "factors": {
+        "ng/mL": 1
+      }
+    },
+    "2885-2": {
+      "unit": "g/dL",
+      "factors": {
+        "g/dL": 1
+      }
+    },
+    "29463-7": {
+      "unit": "kg",
+      "factors": {
+        "kg": 1
+      }
+    },
+    "2947-0": {
+      "unit": "mmol/L",
+      "factors": {
+        "mmol/L": 1
+      }
+    },
+    "2951-2": {
+      "unit": "mmol/L",
+      "factors": {
+        "mmol/L": 1
+      }
+    },
+    "3016-3": {
+      "unit": "m[IU]/L",
+      "factors": {
+        "m[IU]/L": 1
+      }
+    },
+    "3024-7": {
+      "unit": "ng/dl",
+      "factors": {
+        "ng/dl": 1
+      }
+    },
+    "30385-9": {
+      "unit": "%",
+      "factors": {
+        "%": 1
+      }
+    },
+    "30428-7": {
+      "unit": "fL",
+      "factors": {
+        "fL": 1
+      }
+    },
+    "3094-0": {
+      "unit": "mg/dL",
+      "factors": {
+        "mg/dL": 1
+      }
+    },
+    "32207-3": {
+      "unit": "fL",
+      "factors": {
+        "fL": 1
+      }
+    },
+    "32623-1": {
+      "unit": "fL",
+      "factors": {
+        "fL": 1
+      }
+    },
+    "33037-3": {
+      "unit": "mmol/L",
+      "factors": {
+        "mmol/L": 1
+      }
+    },
+    "33728-7": {
+      "unit": "cm",
+      "factors": {
+        "cm": 1
+      }
+    },
+    "33756-8": {
+      "unit": "mm",
+      "factors": {
+        "mm": 1
+      }
+    },
+    "33762-6": {
+      "unit": "pg/mL",
+      "factors": {
+        "pg/mL": 1
+      }
+    },
+    "33914-3": {
+      "unit": "mL/min/{1.73_m2}",
+      "factors": {
+        "mL/min/{1.73_m2}": 1
+      }
+    },
+    "38265-5": {
+      "unit": "{T-score}",
+      "factors": {
+        "{T-score}": 1
+      }
+    },
+    "38483-4": {
+      "unit": "mg/dL",
+      "factors": {
+        "mg/dL": 1
+      }
+    },
+    "39156-5": {
+      "unit": "kg/m2",
+      "factors": {
+        "kg/m2": 1
+      }
+    },
+    "42719-5": {
+      "unit": "mg/dL",
+      "factors": {
+        "mg/dL": 1
+      }
+    },
+    "4544-3": {
+      "unit": "%",
+      "factors": {
+        "%": 1
+      }
+    },
+    "4548-4": {
+      "unit": "%",
+      "factors": {
+        "%": 1
+      }
+    },
+    "46240-8": {
+      "unit": "{count}",
+      "factors": {
+        "{count}": 1
+      }
+    },
+    "49765-1": {
+      "unit": "mg/dL",
+      "factors": {
+        "mg/dL": 1
+      }
+    },
+    "57905-2": {
+      "unit": "ng/mL",
+      "factors": {
+        "ng/mL": 1
+      }
+    },
+    "5792-7": {
+      "unit": "mg/dL",
+      "factors": {
+        "mg/dL": 1
+      }
+    },
+    "5797-6": {
+      "unit": "mg/dL",
+      "factors": {
+        "mg/dL": 1
+      }
+    },
+    "5803-2": {
+      "unit": "pH",
+      "factors": {
+        "pH": 1
+      }
+    },
+    "5804-0": {
+      "unit": "mg/dL",
+      "factors": {
+        "mg/dL": 1
+      }
+    },
+    "5811-5": {
+      "unit": "{nominal}",
+      "factors": {
+        "{nominal}": 1
+      }
+    },
+    "59576-9": {
+      "unit": "%",
+      "factors": {
+        "%": 1
+      }
+    },
+    "6075-6": {
+      "unit": "kU/L",
+      "factors": {
+        "kU/L": 1
+      }
+    },
+    "6082-2": {
+      "unit": "kU/L",
+      "factors": {
+        "kU/L": 1
+      }
+    },
+    "6085-5": {
+      "unit": "kU/L",
+      "factors": {
+        "kU/L": 1
+      }
+    },
+    "6095-4": {
+      "unit": "kU/L",
+      "factors": {
+        "kU/L": 1
+      }
+    },
+    "6106-9": {
+      "unit": "kU/L",
+      "factors": {
+        "kU/L": 1
+      }
+    },
+    "6158-0": {
+      "unit": "kU/L",
+      "factors": {
+        "kU/L": 1
+      }
+    },
+    "6189-5": {
+      "unit": "kU/L",
+      "factors": {
+        "kU/L": 1
+      }
+    },
+    "6206-7": {
+      "unit": "kU/L",
+      "factors": {
+        "kU/L": 1
+      }
+    },
+    "6246-3": {
+      "unit": "kU/L",
+      "factors": {
+        "kU/L": 1
+      }
+    },
+    "6248-9": {
+      "unit": "kU/L",
+      "factors": {
+        "kU/L": 1
+      }
+    },
+    "6273-7": {
+      "unit": "kU/L",
+      "factors": {
+        "kU/L": 1
+      }
+    },
+    "6276-0": {
+      "unit": "kU/L",
+      "factors": {
+        "kU/L": 1
+      }
+    },
+    "6298-4": {
+      "unit": "mmol/L",
+      "factors": {
+        "mmol/L": 1
+      }
+    },
+    "6299-2": {
+      "unit": "mg/dL",
+      "factors": {
+        "mg/dL": 1
+      }
+    },
+    "66519-0": {
+      "unit": "%",
+      "factors": {
+        "%": 1
+      }
+    },
+    "66524-0": {
+      "unit": "%",
+      "factors": {
+        "%": 1
+      }
+    },
+    "66529-9": {
+      "unit": "%",
+      "factors": {
+        "%": 1
+      }
+    },
+    "66534-9": {
+      "unit": "%",
+      "factors": {
+        "%": 1
+      }
+    },
+    "6690-2": {
+      "unit": "10*3/uL",
+      "factors": {
+        "10*3/uL": 1
+      }
+    },
+    "6768-6": {
+      "unit": "U/L",
+      "factors": {
+        "U/L": 1,
+        "[iU]/L": 1
+      }
+    },
+    "6833-8": {
+      "unit": "kU/L",
+      "factors": {
+        "kU/L": 1
+      }
+    },
+    "6844-5": {
+      "unit": "kU/L",
+      "factors": {
+        "kU/L": 1
+      }
+    },
+    "718-7": {
+      "unit": "g/dL",
+      "factors": {
+        "g/dL": 1
+      }
+    },
+    "71970-8": {
+      "unit": "units",
+      "factors": {
+        "units": 1
+      }
+    },
+    "71972-4": {
+      "unit": "units",
+      "factors": {
+        "units": 1
+      }
+    },
+    "72106-8": {
+      "unit": "{score}",
+      "factors": {
+        "{score}": 1
+      }
+    },
+    "72514-3": {
+      "unit": "{score}",
+      "factors": {
+        "{score}": 1
+      }
+    },
+    "7258-7": {
+      "unit": "kU/L",
+      "factors": {
+        "kU/L": 1
+      }
+    },
+    "74006-8": {
+      "unit": "kg",
+      "factors": {
+        "kg": 1
+      }
+    },
+    "75443-2": {
+      "unit": "{nominal}",
+      "factors": {
+        "{nominal}": 1
+      }
+    },
+    "77606-2": {
+      "unit": "%",
+      "factors": {
+        "%": 1
+      }
+    },
+    "777-3": {
+      "unit": "10*3/uL",
+      "factors": {
+        "10*3/uL": 1
+      }
+    },
+    "785-6": {
+      "unit": "pg",
+      "factors": {
+        "pg": 1
+      }
+    },
+    "786-4": {
+      "unit": "g/dL",
+      "factors": {
+        "g/dL": 1
+      }
+    },
+    "787-2": {
+      "unit": "fL",
+      "factors": {
+        "fL": 1
+      }
+    },
+    "788-0": {
+      "unit": "%",
+      "factors": {
+        "%": 1
+      }
+    },
+    "789-8": {
+      "unit": "10*6/uL",
+      "factors": {
+        "10*6/uL": 1
+      }
+    },
+    "8302-2": {
+      "unit": "cm",
+      "factors": {
+        "cm": 1
+      }
+    },
+    "8310-5": {
+      "unit": "Cel",
+      "factors": {
+        "Cel": 1
+      }
+    },
+    "84215-3": {
+      "unit": "{nominal}",
+      "factors": {
+        "{nominal}": 1
+      }
+    },
+    "8462-4": {
+      "unit": "mm[Hg]",
+      "factors": {
+        "mm[Hg]": 1
+      }
+    },
+    "8480-6": {
+      "unit": "mm[Hg]",
+      "factors": {
+        "mm[Hg]": 1
+      }
+    },
+    "85343-2": {
+      "unit": "{#}",
+      "factors": {
+        "{#}": 1
+      }
+    },
+    "85344-0": {
+      "unit": "{#}",
+      "factors": {
+        "{#}": 1
+      }
+    },
+    "85352-3": {
+      "unit": "{#}",
+      "factors": {
+        "{#}": 1
+      }
+    },
+    "8867-4": {
+      "unit": "/min",
+      "factors": {
+        "/min": 1
+      }
+    },
+    "89579-7": {
+      "unit": "pg/mL",
+      "factors": {
+        "pg/mL": 1
+      }
+    },
+    "9279-1": {
+      "unit": "/min",
+      "factors": {
+        "/min": 1
+      }
+    },
+    "9843-4": {
+      "unit": "cm",
+      "factors": {
+        "cm": 1
+      }
+    },
+    "DALY": {
+      "unit": "a",
+      "factors": {
+        "a": 1
+      }
+    },
+    "QALY": {
+      "unit": "a",
+      "factors": {
+        "a": 1
+      }
+    },
+    "QOLS": {
+      "unit": "{score}",
+      "factors": {
+        "{score}": 1
+      }
+    }
+  },
+  "categorical_units": {
+    "10480-2": [
+      ""
+    ],
+    "20454-5": [
+      "{nominal}"
+    ],
+    "21905-5": [
+      ""
+    ],
+    "21906-3": [
+      ""
+    ],
+    "21907-1": [
+      ""
+    ],
+    "21908-9": [
+      ""
+    ],
+    "21924-6": [
+      ""
+    ],
+    "2514-8": [
+      "{nominal}"
+    ],
+    "25428-4": [
+      "{nominal}"
+    ],
+    "28245-9": [
+      "{nominal}"
+    ],
+    "29303009": [
+      ""
+    ],
+    "32167-9": [
+      "{nominal}"
+    ],
+    "32465-7": [
+      "{nominal}"
+    ],
+    "417181009": [
+      ""
+    ],
+    "44667-4": [
+      ""
+    ],
+    "46288-7": [
+      "{nominal}"
+    ],
+    "55277-8": [
+      "{nominal}"
+    ],
+    "5767-9": [
+      "{nominal}"
+    ],
+    "5770-3": [
+      "{nominal}"
+    ],
+    "5778-6": [
+      "{nominal}"
+    ],
+    "5794-3": [
+      "{nominal}"
+    ],
+    "5799-2": [
+      "{nominal}"
+    ],
+    "5802-4": [
+      "{nominal}"
+    ],
+    "59557-9": [
+      ""
+    ],
+    "63513-6": [
+      "{nominal}"
+    ],
+    "69453-9": [
+      "null"
+    ],
+    "71802-3": [
+      "{nominal}"
+    ],
+    "72166-2": [
+      ""
+    ],
+    "75325-1": [
+      ""
+    ],
+    "76690-7": [
+      "{nominal}"
+    ],
+    "80271-0": [
+      ""
+    ],
+    "85318-4": [
+      "ratio"
+    ],
+    "85319-2": [
+      ""
+    ],
+    "85337-4": [
+      ""
+    ],
+    "85339-0": [
+      ""
+    ],
+    "88020-3": [
+      ""
+    ],
+    "88021-1": [
+      ""
+    ],
+    "88040-1": [
+      ""
+    ]
+  }
+}
