@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CLARA | Clinical Layer for Anonymized Research Access</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <div class="layout">
+      <aside>
+        <div class="brand">
+          <img src="/static/mark.svg" width="37" alt="" />CLARA
+        </div>
+        <nav aria-label="Workspace">
+          <button data-page="overview" class="active">Overview</button>
+          <button data-page="quality">Data quality</button>
+          <button data-page="cohort">Cohort builder</button>
+          <button data-page="privacy">Privacy tests</button>
+          <button data-page="receipt">Research receipt</button>
+        </nav>
+        <div class="sidebottom">
+          <b>Coherent Data Set</b><br />Synthetic records · MITRE<br /><a
+            href="/docs"
+            >API documentation ↗</a
+          >
+        </div>
+      </aside>
+      <main>
+        <header>
+          <div>
+            <small>RESEARCH WORKSPACE</small>
+            <h1 id="page-title">Overview</h1>
+          </div>
+          <span id="connection" class="pill">Checking dataset…</span>
+        </header>
+        <div id="notice" role="status" hidden></div>
+        <section id="overview" class="page">
+          <div id="metrics" class="metrics"></div>
+          <div class="two">
+            <article class="card trends">
+              <div class="row">
+                <h2>Annual clinical events</h2>
+                <select id="period" aria-label="History length">
+                  <option value="20">20 years</option>
+                  <option value="10">10 years</option>
+                  <option value="40">40 years</option>
+                </select>
+              </div>
+              <div id="series"></div>
+              <div id="plot"></div>
+              <div id="legend" aria-live="polite"></div>
+            </article>
+            <article class="card feature">
+              <canvas id="wave" aria-hidden="true"></canvas
+              ><small>FEATURED COHORT</small>
+              <h2>Metformin &amp; HbA1c</h2>
+              <p>
+                Adults with type 2 diabetes and HbA1c above 5.7% after starting
+                metformin.
+              </p>
+              <div class="answer">
+                <strong id="official-count">—</strong
+                ><span id="official-state">Checking cohort</span>
+              </div>
+              <button class="primary" id="open-official" data-page="cohort">
+                Explore cohort &nbsp; →
+              </button>
+            </article>
+          </div>
+          <article class="card">
+            <div class="row">
+              <h2>Source files</h2>
+              <button class="link" data-page="quality">
+                View data quality →
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>File</th>
+                    <th>Source rows</th>
+                    <th>Accepted</th>
+                    <th>Acceptance rate</th>
+                  </tr>
+                </thead>
+                <tbody id="files"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section id="quality" class="page" hidden>
+          <article class="card">
+            <div class="row">
+              <h2>Pipeline checks</h2>
+              <span id="runtime"></span>
+            </div>
+            <div class="checks" id="checks"></div>
+          </article>
+          <article class="card">
+            <h2>Row reconciliation</h2>
+            <p>
+              Every source row is accepted, rejected, or removed as an exact
+              duplicate.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Source</th>
+                    <th>Input</th>
+                    <th>Accepted</th>
+                    <th>Rejected</th>
+                    <th>Duplicates</th>
+                  </tr>
+                </thead>
+                <tbody id="quality-rows"></tbody>
+              </table>
+            </div>
+          </article>
+          <article class="card">
+            <h2>Validation ledger</h2>
+            <p>
+              Aggregate rule triggers. A repaired row can also be rejected by
+              another rule.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Source</th>
+                    <th>Rule</th>
+                    <th>Action</th>
+                    <th>Rows</th>
+                  </tr>
+                </thead>
+                <tbody id="rules"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+        <section id="cohort" class="page" hidden>
+          <div class="two builder">
+            <article class="card">
+              <h2>Cohort definition</h2>
+              <p>Choose one or more clinical criteria.</p>
+              <form id="query-form">
+                <label
+                  >SNOMED diagnosis code<input
+                    name="diagnosis_code"
+                    value="44054006"
+                    placeholder="e.g. 44054006"
+                /></label>
+                <label
+                  >Generic drug<select name="drug" id="drugs">
+                    <option value="">Any / no filter</option>
+                  </select></label
+                >
+                <label
+                  >Minimum age at first drug (years)<input
+                    name="min_age_at_first_drug"
+                    type="number"
+                    min="0"
+                    max="120"
+                    value="18"
+                /></label>
+                <label
+                  >Lab code and canonical unit<select name="lab_code" id="labs">
+                    <option value="">No lab filter</option>
+                  </select></label
+                >
+                <div class="inline">
+                  <label
+                    >Comparison<select name="lab_comparator">
+                      <option value="gt">Greater than</option>
+                      <option value="gte">At least</option>
+                      <option value="lt">Less than</option>
+                      <option value="lte">At most</option>
+                      <option value="eq">Equal to</option>
+                    </select></label
+                  ><label
+                    >Value<input
+                      name="lab_value"
+                      type="number"
+                      step="any"
+                      value="5.7"
+                  /></label>
+                </div>
+                <label class="check"
+                  ><input type="checkbox" name="lab_after_first_drug" checked />
+                  Only include tests after the first prescription day</label
+                >
+                <div class="actions">
+                  <button type="submit" class="primary">Run cohort query</button
+                  ><button type="button" id="reset" class="secondary">
+                    Reset to official question
+                  </button>
+                </div>
+              </form>
+            </article>
+            <article class="card">
+              <h2>Research result</h2>
+              <div class="answer result">
+                <strong id="query-count">—</strong
+                ><span id="query-state"
+                  >Run a query to release an aggregate.</span
+                >
+              </div>
+              <p id="query-detail">Minimum release threshold: 10 patients.</p>
+              <button class="secondary" data-page="receipt">
+                View latest receipt
+              </button>
+            </article>
+          </div>
+        </section>
+        <section id="privacy" class="page" hidden>
+          <article class="card">
+            <h2>Disclosure controls</h2>
+            <p>
+              These safe checks execute against the aggregate API. Pipeline
+              injection tests are independently runnable via
+              <code>python -m pytest -q</code>.
+            </p>
+            <div class="test-row">
+              <div>
+                <b>Direct individual selector</b>
+                <p>Send a prohibited patient filter.</p>
+              </div>
+              <button class="secondary" id="attack-selector">Run test</button
+              ><output id="selector-result">Not run</output>
+            </div>
+            <div class="test-row">
+              <div>
+                <b>Small cohort suppression</b>
+                <p>Select an unmatched test diagnosis code.</p>
+              </div>
+              <button class="secondary" id="attack-small">Run test</button
+              ><output id="small-result">Not run</output>
+            </div>
+            <div class="note">
+              A minimum cohort alone does not defeat differencing across
+              overlapping queries. Production use requires query-history
+              controls, privacy budgets, and authenticated access.
+            </div>
+          </article>
+        </section>
+        <section id="receipt" class="page" hidden>
+          <article class="card">
+            <h2>Latest released research receipt</h2>
+            <p>
+              Contains the released count, query definition, source fingerprint
+              and rule version. No patient records.
+            </p>
+            <pre id="receipt-content">No released answer yet.</pre>
+            <button class="primary" id="download" disabled>
+              Download JSON
+            </button>
+          </article>
+        </section>
+        <footer>CLARA · Synthetic data research prototype</footer>
+      </main>
+    </div>
+  </body>
+</html>
